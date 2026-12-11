@@ -28,7 +28,7 @@ function Root() {
       accessToken={config.accessToken || undefined}
       // The language. BrandingProvider loads that locale's translation files, and the navbar and the
       // login page read them from it, so changing this switches all three.
-      locale={config.locale}
+      locale={'zn-cn'}
       // Writes data-theme on <html>, so the org's own light/dark values apply to THIS app's
       // screens too — not just to the packages, which scope themselves.
       mode={mode}
