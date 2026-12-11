@@ -1,0 +1,12 @@
+
+> gato-sample-app@0.0.0 dev
+> vite
+
+
+  VITE v8.3.1  ready in 980 ms
+
+  ➜  Local:   http://localhost:5180/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+7:18:12 pm [vite] .env.local changed, restarting server...
+7:18:13 pm [vite] server restarted.
