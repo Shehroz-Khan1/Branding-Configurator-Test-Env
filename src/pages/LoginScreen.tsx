@@ -14,12 +14,11 @@ const LOGIN_LOADER_MS = 5000;
  * layout/spacing override lives, and what to do on submit. Colours, radii and typography come from
  * the theme.css BrandingProvider already loaded, which is why nothing here configures appearance.
  */
-/** The languages the login page offers. Keep in step with the Locale type in RuntimeConfig. */
-const LOGIN_LANGUAGES = [
-  { code: 'en', label: 'English' },
-  { code: 'fr', label: 'Français' },
-  { code: 'zh-CN', label: '中文' },
-];
+/** A language the firm has translations for, as published to the CDN by the configurator. */
+interface FirmLanguage {
+  code: string;
+  label: string;
+}
 
 export default function LoginScreen({
   onSignedIn,
@@ -34,8 +33,28 @@ export default function LoginScreen({
   const [draft, setDraft] = useState<RuntimeConfig>(config);
   const [loggingIn, setLoggingIn] = useState(false);
   const [settingsExpanded, setSettingsExpanded] = useState(false);
+  const [languages, setLanguages] = useState<FirmLanguage[]>([]);
 
   useEffect(() => setDraft(config), [config]);
+
+  // The language menu lists the locales the firm has set up in the configurator. The menu only shows
+  // when there is more than one, so a firm with one language gets no switcher.
+  useEffect(() => {
+    if (!config.cdnBaseUrl || !config.tenantKey) return;
+    let cancelled = false;
+    const url = `${config.cdnBaseUrl.replace(/\/+$/, '')}/${encodeURIComponent(config.tenantKey)}/translations/languages.json`;
+    fetch(url, { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: unknown) => {
+        if (!cancelled && Array.isArray(list)) setLanguages(list as FirmLanguage[]);
+      })
+      .catch(() => {
+        if (!cancelled) setLanguages([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [config.cdnBaseUrl, config.tenantKey]);
 
   console.log(branding)
   useEffect(() => {
@@ -96,7 +115,7 @@ export default function LoginScreen({
       <CentralizedLoginPage
         t={t}
         locale={config.locale}
-        languages={LOGIN_LANGUAGES}
+        languages={languages}
         onLanguageChange={(code) => void onLocaleChange(code as Locale)}
         // brandingUrl={loginBrandingUrl(config.apiBaseUrl, config.productKey, config.tenantKey)}
         brandingUrl={`${config.apiBaseUrl}/v2/products/${config.productKey}/branding?firmKey=${config.tenantKey}`}
