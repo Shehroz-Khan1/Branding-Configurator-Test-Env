@@ -56,31 +56,31 @@ export default function AppShell({
       layout: { sticky: true },
 
       // The navbar's own strings come from BrandingProvider's translations, not from this app.
-      // i18n: {
-      //   locale: translationDetails.language === "zh-CN" ? "zh-CN" : "en-GB",
-      // },
-      // actions: {
-      //   language: {
-      //     visible: true,
-      //     current: locale,
-      //     options: [
-      //       { code: "en", label: "English", flag: "🇬🇧" },
-      //       { code: "zh-CN", label: "中文", flag: "🇨🇳" },
-      //       { code: "fr", label: "Français", flag: "🇫🇷" },
-      //     ],
-      //     // The navbar's runtime passes the option object, while its published typings say a
-      //     // string; accept either so the choice is read correctly.
-      //     onChange: (value: string | { code: string }) =>
-      //       void onLocaleChange((typeof value === "string" ? value : value.code) as Locale),
-      //   },
-      // },
+      i18n: {
+        locale: translationDetails.language === "zh-CN" ? "zh-CN" : "en-GB",
+      },
+      actions: {
+        language: {
+          visible: true,
+          current: locale,
+          options: [
+            { code: "en", label: "English", flag: "🇬🇧" },
+            { code: "zh-CN", label: "中文", flag: "🇨🇳" },
+            { code: "fr", label: "Français", flag: "🇫🇷" },
+          ],
+          // The navbar's runtime passes the option object, while its published typings say a
+          // string; accept either so the choice is read correctly.
+          onChange: (value: string | { code: string }) =>
+            void onLocaleChange((typeof value === "string" ? value : value.code) as Locale),
+        },
+      },
 
       branding: {
         // The org's logo, straight from the branding the provider loaded. `logoDark` is preferred
         // in dark mode because a logo drawn for a light background usually disappears on a dark
         // one; the navbar is given whichever applies rather than being left to guess.
         appCode: runtimeConfig.productKey,
-        // The firm's CDN folder and base, so a per-language navbar logo (`logo.navbar`) can be resolved.
+        // Translated logos (`logo.navbar`, `logo.primary`) are resolved against the firm's CDN folder.
         firmKey: runtimeConfig.tenantKey,
         cdnBaseUrl: runtimeConfig.cdnBaseUrl || undefined,
 
