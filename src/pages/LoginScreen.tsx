@@ -42,11 +42,13 @@ export default function LoginScreen({
   useEffect(() => {
     if (!config.cdnBaseUrl || !config.tenantKey) return;
     let cancelled = false;
-    const url = `${config.cdnBaseUrl.replace(/\/+$/, '')}/${encodeURIComponent(config.tenantKey)}/translations/languages.json`;
+    // The live manifest names the languages of the published version. Translations off means no languages.
+    const url = `${config.cdnBaseUrl.replace(/\/+$/, '')}/${encodeURIComponent(config.tenantKey)}/translations/manifest.json`;
     fetch(url, { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((list: unknown) => {
-        if (!cancelled && Array.isArray(list)) setLanguages(list as FirmLanguage[]);
+      .then((res) => (res.ok ? res.json() : null))
+      .then((manifest: { enabled?: boolean; languages?: unknown } | null) => {
+        const list = manifest?.enabled === true && Array.isArray(manifest.languages) ? manifest.languages : [];
+        if (!cancelled) setLanguages(list as FirmLanguage[]);
       })
       .catch(() => {
         if (!cancelled) setLanguages([]);
