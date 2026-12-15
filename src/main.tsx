@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { BrandingProvider } from '@logicielservices/branding';
+import { BrandingLoader, BrandingProvider } from '@logicielservices/branding';
 
 // The navbar ships its own stylesheet. It contains no colours — every colour is a var(--token)
 // resolved from the organization's theme.css, which BrandingProvider loads below.
@@ -32,7 +32,8 @@ function Root() {
       // Writes data-theme on <html>, so the org's own light/dark values apply to THIS app's
       // screens too — not just to the packages, which scope themselves.
       mode={mode}
-      // loading={<div className="boot">Loading {TENANT_KEY} branding…</div>}
+      // Shown instead of the app until the first branding load resolves, so no translation keys flash.
+      loading={<BrandingLoader fullscreen />}
     >
       <ThemeModeProvider value={{ mode, setMode }}>
         <BrowserRouter>

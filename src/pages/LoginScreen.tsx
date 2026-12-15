@@ -87,11 +87,12 @@ export default function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) 
         cdnBaseUrl={config.cdnBaseUrl || undefined}
         packageCssUrl={loginPackageCssUrl(config.apiBaseUrl, config.tenantKey)}
         onLogin={() => setLoggingIn(true)}
-        config={{
-          branding: branding.loginLogo
-            ? { formLogo: { src: branding.loginLogo, alt: `${config.tenantKey} logo` } }
-            : undefined,
-        }}
+        loginPageData={branding.getLoginData()}
+        // config={{
+        //   branding: branding.loginLogo
+        //     ? { formLogo: { src: branding.loginLogo, alt: `${config.tenantKey} logo` } }
+        //     : undefined,
+        // }}
       />
     </>
   );
