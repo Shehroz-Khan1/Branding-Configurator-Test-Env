@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@logicielservices/branding": "file:F:/Gato/Theme Configurator/pkg-navbar/packages/branding-provider/logicielservices-branding-1.8.0.tgz",
-    "@logicielservices/login": "file:F:/Gato/Theme Configurator/pkg-login/packages/centralized-login/logicielservices-login-2.9.0.tgz",
-    "@logicielservices/navbar": "file:F:/Gato/Theme Configurator/pkg-navbar/packages/centralized-navbar/logicielservices-navbar-1.6.0.tgz",
+    "@logicielservices/branding": "^1.4.0",
+    "@logicielservices/login": "^1.3.0",
+    "@logicielservices/navbar": "^1.2.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.1.1"
