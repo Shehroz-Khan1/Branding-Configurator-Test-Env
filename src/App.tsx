@@ -33,6 +33,7 @@ export default function App() {
                 signIn();
                 navigate('/', { replace: true });
               }}
+              onLocaleChange={onLocaleChange}
             />
           }
         />

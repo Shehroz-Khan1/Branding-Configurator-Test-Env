@@ -14,9 +14,16 @@ const LOGIN_LOADER_MS = 5000;
  * layout/spacing override lives, and what to do on submit. Colours, radii and typography come from
  * the theme.css BrandingProvider already loaded, which is why nothing here configures appearance.
  */
-export default function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) {
+export default function LoginScreen({
+  onSignedIn,
+  onLocaleChange,
+}: {
+  onSignedIn: () => void;
+  onLocaleChange: (locale: Locale) => Promise<void>;
+}) {
   const branding = useBranding();
-  const { t } = branding;
+  const { t, translationDetails } = branding;
+  const languages = translationDetails.languages;
   const { config, setConfig } = useRuntimeConfig();
   const [draft, setDraft] = useState<RuntimeConfig>(config);
   const [loggingIn, setLoggingIn] = useState(false);
@@ -82,17 +89,17 @@ export default function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) 
       </aside>
       <CentralizedLoginPage
         t={t}
+        // login 1.4.x marks the active language from `locale`, but it is missing from its types.
+        // Pass the language the translations are actually in, through a spread.
+        {...{ locale: translationDetails.language }}
+        languages={languages}
+        onLanguageChange={(code) => void onLocaleChange(code as Locale)}
         // brandingUrl={loginBrandingUrl(config.apiBaseUrl, config.productKey, config.tenantKey)}
         brandingUrl={`${config.apiBaseUrl}/v2/products/${config.productKey}/branding?firmKey=${config.tenantKey}`}
         cdnBaseUrl={config.cdnBaseUrl || undefined}
         packageCssUrl={loginPackageCssUrl(config.apiBaseUrl, config.tenantKey)}
         onLogin={() => setLoggingIn(true)}
         loginPageData={branding.getLoginData()}
-        // config={{
-        //   branding: branding.loginLogo
-        //     ? { formLogo: { src: branding.loginLogo, alt: `${config.tenantKey} logo` } }
-        //     : undefined,
-        // }}
       />
     </>
   );
